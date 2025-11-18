@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#1a237e">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="CoroApp">
+    
+    <title>CoroApp - Gestión de Coros</title>
+    
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Splash Screen -->
+    <div id="splash" class="splash active">
+        <div class="splash-content">
+            <img src="logo.png" alt="CoroApp Logo" class="splash-logo">
+            <div class="splash-title">CoroApp</div>
+        </div>
+    </div>
+
+    <!-- Login Screen -->
+    <div id="loginScreen" class="screen">
+        <div class="login-container">
+            <div class="login-header">
+                <img src="logo.png" alt="CoroApp Logo" class="login-logo">
+                <h1>Bienvenido</h1>
+                <p>Ingresa tus credenciales</p>
+            </div>
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="dni">DNI</label>
+                    <input type="number" id="dni" name="dni" required placeholder="Ingresa tu DNI">
+                </div>
+                <div class="form-group">
+                    <label for="password">Contraseña</label>
+                    <input type="password" id="password" name="password" required placeholder="Ingresa tu contraseña">
+                </div>
+                <button type="submit" class="btn-primary">Ingresar</button>
+                <div id="loginError" class="error-message"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Coro Selection Screen -->
+    <div id="coroSelectionScreen" class="screen">
+        <div class="coro-selection-container">
+            <div class="selection-header">
+                <img src="logo.png" alt="CoroApp Logo" class="selection-logo">
+                <h2>Selecciona tu Coro</h2>
+                <p>Perteneces a más de un coro</p>
+            </div>
+            <div class="form-group">
+                <label for="coroSelect">Coro</label>
+                <select id="coroSelect" class="styled-select">
+                    <option value="">Selecciona un coro...</option>
+                </select>
+            </div>
+            <button id="btnSelectCoro" class="btn-primary">Continuar</button>
+        </div>
+    </div>
+
+    <!-- Main App Screen -->
+    <div id="mainScreen" class="screen">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <img src="logo.png" alt="Logo" class="header-logo">
+                <div class="header-info">
+                    <h1 id="coroName">CoroApp</h1>
+                    <p id="userName"></p>
+                </div>
+                <button id="btnLogout" class="btn-logout">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="nav-tabs">
+            <button class="nav-tab active" data-tab="coreutas">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Coreutas
+            </button>
+            <button class="nav-tab" data-tab="obras">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M9 18V5l12-2v13M9 18c0 1.657-1.343 3-3 3s-3-1.343-3-3 1.343-3 3-3 3 1.343 3 3zM21 16c0 1.657-1.343 3-3 3s-3-1.343-3-3 1.343-3 3-3 3 1.343 3 3z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Obras
+            </button>
+        </nav>
+
+        <!-- Content Area -->
+        <main class="main-content">
+            <!-- Coreutas Tab -->
+            <div id="coreutasTab" class="tab-content active">
+                <div class="content-header">
+                    <h2>Coreutas del Coro</h2>
+                    <div class="search-box">
+                        <input type="text" id="searchCoreutas" placeholder="Buscar coreuta...">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/>
+                            <path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                </div>
+                <div id="coreutasList" class="list-container"></div>
+            </div>
+
+            <!-- Obras Tab -->
+            <div id="obrasTab" class="tab-content">
+                <div class="content-header">
+                    <h2>Obras del Repertorio</h2>
+                    <div class="filter-info">
+                        <span id="vozFilter"></span>
+                    </div>
+                </div>
+                <div id="obrasList" class="list-container"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal for PDF Viewer -->
+    <div id="pdfModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3 id="pdfTitle">Partitura</h3>
+                <button class="btn-close" onclick="window.closePdfModal()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <iframe id="pdfViewer" class="pdf-viewer" frameborder="0" ></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Audio Player -->
+    <div id="audioModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="audioTitle">Reproducir Audio</h3>
+                <button class="btn-close" onclick="window.closeAudioModal()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="audio-player">
+                    <audio id="audioPlayer" controls controlsList="nodownload">
+                        Tu navegador no soporta el elemento de audio.
+                    </audio>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="loading-spinner">
+        <div class="spinner"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

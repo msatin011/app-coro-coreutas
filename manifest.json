@@ -1,0 +1,43 @@
+{
+  "name": "CoroApp - Gestión de Coros",
+  "short_name": "CoroApp",
+  "description": "Aplicación para coreutas - Gestión de repertorio y archivos",
+  "start_url": "/coros/coreuta/index.html",
+  "display": "standalone",
+  "background_color": "#1a237e",
+  "theme_color": "#1a237e",
+  "orientation": "portrait",
+  "scope": "/",
+  "icons": [
+    {
+      "src": "logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["music", "education"],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "Mis Obras",
+      "short_name": "Obras",
+      "description": "Ver repertorio de obras",
+      "url": "/index.html#obras",
+      "icons": [{ "src": "logo.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Coreutas",
+      "short_name": "Coreutas",
+      "description": "Ver listado de coreutas",
+      "url": "/index.html#coreutas",
+      "icons": [{ "src": "logo.png", "sizes": "192x192" }]
+    }
+  ]
+}
